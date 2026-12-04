@@ -17,6 +17,7 @@
                         <th scope="col" class="px-5 py-3 font-semibold">Type</th>
                         <th scope="col" class="px-5 py-3 font-semibold">Terms</th>
                         <th scope="col" class="px-5 py-3 text-right font-semibold">Principal</th>
+                        <th scope="col" class="px-5 py-3 text-right font-semibold">Action</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
@@ -29,9 +30,12 @@
                             <td class="px-5 py-4">{{ ucfirst($loan->type) }}</td>
                             <td class="px-5 py-4">{{ $loan->terms }}</td>
                             <td class="px-5 py-4 text-right tabular-nums">₱{{ number_format($loan->principal, 2) }}</td>
+                            <td class="px-5 py-4 text-right">
+                                <a href="{{ route('loans.show', $loan) }}" class="inline-flex rounded-md bg-teal-700 px-3 py-1.5 font-semibold text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:bg-teal-600 dark:hover:bg-teal-500">View</a>
+                            </td>
                         </tr>
                     @empty
-                        <tr><td colspan="5" class="px-5 py-10 text-center text-stone-600 dark:text-stone-400">No loans to display.</td></tr>
+                        <tr><td colspan="6" class="px-5 py-10 text-center text-stone-600 dark:text-stone-400">No loans to display.</td></tr>
                     @endforelse
                 </tbody>
             </table>

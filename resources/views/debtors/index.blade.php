@@ -17,6 +17,7 @@
                         <th scope="col" class="px-5 py-3 font-semibold">Address</th>
                         <th scope="col" class="px-5 py-3 font-semibold">Phone</th>
                         <th scope="col" class="px-5 py-3 text-right font-semibold">Credit Limit</th>
+                        <th scope="col" class="px-5 py-3 text-right font-semibold">Action</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
@@ -31,10 +32,15 @@
                             <td class="px-5 py-4">{{ $debtor->barangay }}, {{ $debtor->town }}, {{ $debtor->province }}</td>
                             <td class="px-5 py-4">{{ $debtor->cell_no }}</td>
                             <td class="px-5 py-4 text-right tabular-nums">₱{{ number_format($debtor->credit_limit, 2) }}</td>
+                            <td class="px-5 py-4 text-right">
+                                <a href="{{ route('debtors.show', $debtor) }}" class="inline-flex rounded-md bg-teal-700 px-3 py-1.5 font-semibold text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:bg-teal-600 dark:hover:bg-teal-500">
+                                    View
+                                </a>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-5 py-10 text-center text-stone-600 dark:text-stone-400">No debtors to display.</td>
+                            <td colspan="6" class="px-5 py-10 text-center text-stone-600 dark:text-stone-400">No debtors to display.</td>
                         </tr>
                     @endforelse
                 </tbody>
