@@ -31,16 +31,30 @@ class DebtorControllerTest extends TestCase
             ->assertSeeText('No debtors to display.');
     }
 
-    public function test_guests_can_open_the_blank_debtor_page(): void
+    public function test_guests_can_open_the_debtor_details_and_see_their_loans(): void
     {
         $this->withoutVite();
         $debtorId = $this->insertDebtor();
+        $loanId = DB::table('loans')->insertGetId([
+            'debtor_id' => $debtorId,
+            'type' => 'monthly',
+            'principal' => 15000,
+            'terms' => 3,
+            'interest_rate' => 5,
+            'start_date' => '2026-12-01',
+            'end_date' => '2027-02-28',
+            'status' => 'approved',
+            'release_date' => '2026-12-01',
+        ]);
 
         $response = $this->get(route('debtors.show', $debtorId));
 
         $response->assertOk()
             ->assertViewIs('debtors.show')
-            ->assertDontSeeText('Ana Reyes');
+            ->assertSeeText('Ana Reyes')
+            ->assertSeeText('09000000001')
+            ->assertSeeText('₱15,000.00')
+            ->assertSee(route('loans.show', $loanId));
     }
 
     public function test_the_view_page_returns_not_found_for_a_missing_debtor(): void

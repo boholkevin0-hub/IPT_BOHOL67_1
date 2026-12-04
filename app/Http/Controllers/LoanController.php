@@ -10,9 +10,8 @@ class LoanController extends Controller
     public function index(): View
     {
         $loans = Loan::query()
-            ->orderBy('id')
             ->with('debtor:id,fname,lname')
-            ->withSum('paymentSchedules as total_balance', 'balance')
+            ->orderBy('id')
             ->paginate(25);
 
         return view('loans.index', ['loans' => $loans]);
@@ -20,6 +19,22 @@ class LoanController extends Controller
 
     public function show(Loan $loan): View
     {
-        return view('loans.show', ['loan' => $loan]);
+        $loan->load([
+            'debtor',
+            'paymentSchedules.paidPaymentSchedules.payment',
+        ]);
+
+        $payments = $loan->paymentSchedules
+            ->flatMap(fn ($schedule) => $schedule->paidPaymentSchedules)
+            ->map(fn ($paidSchedule) => $paidSchedule->payment)
+            ->filter()
+            ->unique('id')
+            ->sortByDesc('paid_at')
+            ->values();
+
+        return view('loans.show', [
+            'loan' => $loan,
+            'payments' => $payments,
+        ]);
     }
 }
