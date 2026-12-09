@@ -1,8 +1,8 @@
 <?php
 
+use App\Http\Controllers\DailyCollectionController;
 use App\Http\Controllers\DebtorController;
 use App\Http\Controllers\LoanController;
-
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -17,4 +17,4 @@ Route::redirect('/debtors', '/debtor', 302);
 Route::get('/loans', [LoanController::class, 'index'])->name('loans.index');
 Route::get('/loans/{loan}', [LoanController::class, 'show'])->name('loans.show');
 Route::resource('loans', LoanController::class);
-
+Route::get('/daily-collection', [DailyCollectionController::class, 'index'])->name('daily-collection.index');
